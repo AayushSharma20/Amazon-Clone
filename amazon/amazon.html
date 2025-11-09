@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+             background-color: #dbd9d9;
+        }
+        
+
+        .nav {
+            background-color: #0f1111;
+            height: 60px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .nav img {
+            height: 50px;
+            width: 100px;
+            padding-top: 15px;
+            margin-left: 10px;
+        }
+
+
+
+        .search {
+            display: flex;
+            align-items: center;
+
+            & #product {
+                border: none;
+                background-color: rgb(160, 211, 243);
+                height: 40px;
+                width: 45px;
+                border-radius: 5px 0px 0px 5px;
+            }
+        }
+
+        .search-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 0px 5px 5px 0px;
+        }
+
+        .location-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        input {
+            height: 40px;
+            width: 780px;
+            border: none;
+        }
+
+        .language {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            & #lang {
+                height: 40px;
+                width: 40px;
+                background-color: transparent;
+                color: white;
+                border: none;
+            }
+        }
+
+        .account {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            & p {
+                padding-left: 4px;
+            }
+
+            color: white;
+
+            & #Sign-in {
+                background-color: #0f1111;
+                border: none;
+                width: 120px;
+                color: white;
+
+            }
+        }
+
+        .return {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            & button {
+                background-color: transparent;
+                border: none;
+            }
+
+            & a {
+                color: white;
+                text-decoration: none;
+            }
+        }
+
+        .cart {
+            display: flex;
+            justify-content: center;
+            align-self: center;
+        }
+        .nav-bottom{
+            height: 40px;
+            width: 100%;
+            background-color: rgb(67, 67, 84);
+            display: flex;
+            align-items: center;
+            gap:20px;
+
+            & .all{
+                display: flex;
+                color: white;
+                gap:5px;
+            }
+            & a{
+                color: white;
+                background-color: transparent;
+                border: none;
+                text-decoration: none;
+            }
+            & button{
+                background-color:transparent;
+                border: none;
+                
+            }
+          
+        }
+        .product-section{
+            height: 100%;
+            width: 99%;
+            background-image: url(image1.jpg);
+            background-size:contain;
+            background-repeat: no-repeat;
+            background-attachment: scroll;
+            padding-left: 30px;
+            padding-right: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            margin:  0 auto;
+           
+            
+        }
+        .amazonin{
+            height: 40px;
+            width: 100%;
+            text-align: center;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 250px;
+             
+           
+            & a{
+                text-decoration: none;
+            }
+            
+            
+        }
+        .products{
+            height: 100%;
+            width:100%;
+            display:grid;
+            grid-template-rows: repeat(2,1fr);
+            grid-template-columns: repeat(4,1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+
+            
+        }
+        
+        .home-section{
+                height: 430px;
+                width: 350px;
+                display: grid;
+                grid-template-rows: repeat(4,1fr);
+                grid-template-columns: repeat(2,1fr);
+                background-color: white;
+                padding: 15px;
+                justify-content:space-between ;
+                gap: 15px;
+                box-shadow: 1px 1px 15px rgb(185, 184, 184);
+            &.home-section img{
+            height: 100px;
+            width: 150px;
+        }
+          & h2{
+            grid-column: 1/3;
+        }
+        & a{
+            text-decoration: none;
+            color: black;
+             grid-column: 1/3;
+        }
+    }
+        .gaming-section{
+            height: 430px;
+            width: 350px;
+            background-color: white;
+            box-shadow: 1px 1px 20px rgb(185, 184, 184);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            & h2,.pc-pic{
+                padding-left: 20px;
+            }
+           
+            & #shop{
+                padding-left:20px ;
+                text-decoration: none;
+            }
+
+        }
+          & .gaming-section img{
+            height: 300px;
+            width:310px;
+        }
+        .fashion-section{
+            height: 430px;
+            width: 350px;
+            background-color: white;
+            display: grid;
+            grid-template-rows: repeat(4,1fr);
+            grid-template-columns: repeat(2,1fr);
+            gap: 1rem;
+            padding: 15px;
+            box-shadow: 1px 1px 15px rgb(185, 184, 184);
+        }
+           .fashion-section img{
+            height: 100px;
+            width: 150px;
+        }
+         h2{
+            grid-column: 1/3;
+        }
+        a{
+            text-decoration: none;
+            color: #0f1111;
+        }
+        .kitchen-section{
+            height: 430px;
+            width: 350px;
+            background-color: white;
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: space-between;
+            padding: 15px;
+            box-shadow: 1px 1px 15px rgb(185, 184, 184);
+        }
+
+        .coffee img,.pots-pans img,.kettels img{
+            height: 70px;
+            width: 100px;
+            margin-top: 20px;
+        }
+        .cooker img{
+            margin-top: 20px;
+            width: 320px;
+        }
+        .refresh{
+            height: 430px;
+            width: 350px;
+            background-color: white;
+            display: grid;
+            grid-template-rows: repeat(4,1fr);
+            grid-template-columns: repeat(2,1fr);
+            gap: 1rem;
+            padding: 15px;
+           box-shadow: 1px 1px 15px rgb(185, 184, 184);        
+        }
+        .refresh img{
+            height: 110px;
+            width: 150px;
+        }
+        .fashion{
+            height: 430px;
+            width: 350px;
+            background-color: white;
+            display: grid;
+            grid-template-rows: repeat(4,1fr);
+            grid-template-columns: repeat(2,1fr);
+            gap: 1rem;
+            padding: 15px;
+            box-shadow: 1px 1px 15px rgb(185, 184, 184);
+        }
+        .fashion img{
+            height: 110px;
+            width: 150px;
+        }
+        .toys-section{
+            height: 430px;
+            width: 350px;
+            background-color: white;
+            display: grid;
+            grid-template-rows: repeat(4,1fr);
+            grid-template-columns: repeat(2,1fr);
+            gap: 1rem;
+            padding: 15px;
+            box-shadow: 1px 1px 15px rgb(185, 184, 184);
+        }
+        .toys-section img{
+            height: 110px;
+            width: 150px; 
+        }
+        .bags{
+             height: 430px;
+            width: 350px;
+            background-color: white;
+            display: grid;
+            grid-template-rows: repeat(4,1fr);
+            grid-template-columns: repeat(2,1fr);
+            gap: 1rem;
+            padding: 15px;
+            box-shadow: 1px 1px 15px rgb(185, 184, 184);
+        }
+        .bags img{
+            height: 110px;
+            width: 150px;
+        }
+        .top-picks{
+            height: 300px;
+            width: 100%;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            padding:20px;
+            margin-top: 25px;
+        
+        }
+        .top-product{
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+        .most-wished{
+            height: 300px;
+            width: 100%;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            margin-top: 25px;
+        }
+        .most-wished-product{
+            display: flex;
+            justify-content: space-between;
+            padding:20px;
+            margin-top: 10px;
+            
+        }
+        .product2{
+            
+            width: 100%;
+            display: grid;
+            grid-template-rows: repeat(1,1fr);
+            grid-template-columns: repeat(4,1fr);
+            gap: 1rem;
+            margin-top:1rem ;
+        }
+        .watches{
+                height: 430px;
+                width: 350px;
+                display: grid;
+                grid-template-rows: repeat(4,1fr);
+                grid-template-columns: repeat(2,1fr);
+                background-color: white;
+                padding: 15px;
+                justify-content:space-between ;
+                gap: 15px;
+                box-shadow: 1px 1px 15px rgb(185, 184, 184);
+        }
+        .watches img{
+            height: 110px;
+            width: 150px;  
+        }
+        .baby-toys{
+                height: 430px;
+                width: 350px;
+                display: grid;
+                grid-template-rows: repeat(4,1fr);
+                grid-template-columns: repeat(2,1fr);
+                background-color: white;
+                padding: 15px;
+                justify-content:space-between ;
+                gap: 15px;
+                box-shadow: 1px 1px 15px rgb(185, 184, 184);
+        }
+        .baby-toys img{
+             height: 110px;
+            width: 150px;
+        }
+        .best-seller{
+            height: 300px;
+            width: 100%;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            margin-top: 25px;
+            
+        }
+        
+        .best-seller-product{
+            display: flex;
+            justify-content: space-between;
+            padding:20px;
+            margin-top: 10px;
+        }
+        #crocks img{
+            height: 150px;
+            width: 350px;
+        }
+        .log-in{
+            height: 150px;
+            /* width: 100%; */
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border:0.1px solid rgb(206, 205, 205);
+            & .newcustomer{
+                display: flex;
+            }
+            h2{
+                margin-bottom: 20px;
+                font-size: xx-large;
+            }
+            button{
+                height: 30px;
+                width: 250px;
+                background-color: rgb(250, 214, 37);
+                border-radius: 1rem;
+                border: none;
+            }
+            p,a{
+                font-size:small;
+            }
+            
+        }
+        .back-to-top{
+            height: 50px;
+            width: 100%;
+            background-color: rgb(44, 80, 109);
+            
+            p{
+                padding: 20px;
+                text-align: center;
+            }
+            
+        }
+        .footer-box3{
+            height:400px;
+            width: 100%;
+            background-color: rgb(42, 64, 80);
+            display: grid;
+            grid-template-rows: repeat(1,1fr);
+            grid-template-columns: repeat(4,1fr);
+            padding-left: 250px;
+            padding-right: 150px;
+            border: 0.6px  solid rgb(196, 194, 194);
+            border-left: none;
+            border-right: none;
+            border-top: none;
+            h3{
+                color: white;
+                
+            }
+            a{
+                color: white;
+            }
+        }
+        .gettokownus{
+            display: grid;
+            grid-template-rows: repeat(6,1fr);
+            grid-template-columns: repeat(1,1fr);
+            padding-bottom: 50px;
+            margin-bottom: 50px;
+            margin-top: 70px;
+
+            
+        }
+        .money{
+             display: grid;
+            grid-template-rows: repeat(8,1fr);
+            grid-template-columns: repeat(1,1fr);
+            padding-bottom: 50px;
+            margin-bottom: 50px;
+             margin-top: 70px;
+        }
+        .payment-product{
+             display: grid;
+            grid-template-rows: repeat(6,1fr);
+            grid-template-columns: repeat(1,1fr);
+            padding-bottom: 50px;
+            margin-bottom: 50px;
+             margin-top: 70px;
+        }
+        .help-us{
+             display: grid;
+            grid-template-rows: repeat(8,1fr);
+            grid-template-columns: repeat(1,1fr);
+            padding-bottom: 50px;
+            margin-bottom: 50px;
+            margin-top: 70px;
+        }
+        .footer-box4{
+            height: 80px;
+            width: 100%;
+            background-color:rgb(42, 64, 80);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .footer-box4 img{
+            height: 30px;
+            width: 120px;
+            margin-top: 10px;
+
+        }
+        .btn{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding:25px ;
+            gap: 20px;
+            button{
+                height: 30px;
+                width: 130px;
+                border-radius:2px;
+                border: 1px solid white;
+                background-color: transparent;
+                color: white;
+            }
+        }
+        .footer-box5{
+            height: 430px;
+            width: 100%;
+            background-color: rgb(23, 33, 40);
+            display: grid;
+            grid-template-rows: repeat(1,1fr);
+            grid-template-columns: repeat(7,1fr);
+            padding-left: 200px;
+            padding-right: 200px;
+            gap: 20px;
+            
+        
+            color: white;
+            a{
+                color: grey;
+                margin: 0;
+                font-size: smaller;
+            }
+            h3{
+                margin-top: 40px;
+                font-size: small;
+            }
+
+        }
+        .footer-box6{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+             background-color: rgb(23, 33, 40);
+             gap: 20px;
+             a{
+                color: white;
+                font-size: small;
+                
+                
+             }
+             
+        }
+        .footer-box7{
+            height: 80px;
+             display: flex;
+            justify-content:center;
+            /* align-items: center; */
+             background-color: rgb(23, 33, 40);
+             color: white;
+             font-size: smaller;
+             padding-top: 10px;
+             
+        }
+        
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <div class="nav">
+            <img src="a2logo.png" alt="no logo">
+
+            <div class="location-icon">
+                <i style="color: white; margin-top:20px;" class="fa-solid fa-location-dot"></i>
+                <p style="color: white;">Deliver To
+                    <br><strong>India</strong>
+                </p>
+            </div>
+
+            <div class="search">
+                <select name="product" id="product">
+                    <option value="All">All</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Clothes">Clothes</option>
+                    <option value="Automative">Automative</option>
+                </select>
+                <input type="text" placeholder="Search here">
+                <div class="search-icon" style="height: 40px; width: 40px;background-color: goldenrod;">
+                    <i class="fa-solid fa-magnifying-glass" style="font-size:x-large;"></i>
+                </div>
+            </div>
+            <div class="language">
+                <select name="language" id="lang">
+                    <option value="English">EN</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Japansee">Japansee</option>
+                    <option value="Chinese">Chinese</option>
+                </select>
+            </div>
+            <div class="account">
+                <p>Hello,sign in</p>
+                <select name="account" id="Sign-in"> <a href="">
+                        <h3>
+                            <option value="Accounts & Lists">Accounts & Lists</option>
+                        </h3>
+                    </a>
+                </select>
+            </div>
+            <div class="return">
+                <button> <a href="">
+                        <p>Returns</p>
+                        <h3>& Order</h3>
+                    </a>
+                </button>
+            </div>
+            <div class="cart">
+                <i class="fa-solid fa-cart-shopping" style="font-size: xx-large; color:white;"></i>
+            </div>
+
+        </div>
+        <div class="nav-bottom">
+            <div class="all">
+
+                <button><a href=""><i class="fa-solid fa-bars"></i></a></button>
+                <p>All</p>
+            </div>
+            <div class="box">
+                <button><a href="">Today's Deal</a></button></div>
+            <div class="box">
+                <button><a href="">Prime Video</a></button></div>
+            <div class="box">
+                <button><a href="">Registry</a></button></div>
+            <div class="box">
+                <button><a href="">Gift Cards</a></button></div>
+            <div class="box">
+                <button><a href="">Customer Service</a></button></div>
+            <div class="box">
+                <button><a href="">Sell</a></button></div>
+        </div>
+        <div class="product-section">
+            
+            <div class="amazonin"><p>You are on amazon.com. You can also shop on Amazon India for millions of products with fast local delivery. <a href="https://www.amazon.in" style="color: rgb(70, 70, 162);">Click here to go to amazon.in</a>
+                </p>
+               
+            </div>
+         <div class="products">
+            <div class="home-section">
+                <h2>Shop for your home essentials</h2>
+                <div class="cleaning-tool">
+                    <a href=""><img src="a1.jpg" alt="no image">
+                    <p>Cleaning tool</p></a>
+                </div>
+                <div class="home-storage">
+                   <a href=""> <img src="a2.jpg" alt="no image">
+                    <p>Home storage</p></a>
+                </div>
+                <div class="home-decor">
+                   <a href=""> <img src="a3.jpg" alt="no image">
+                    <p>Home Decor</p></a>
+                </div>
+                <div class="bedding">
+                    <a href=""><img src="a4.jpg" alt="no image">
+                    <p>Bedding</p></a>
+                </div>
+                <a href="" style="color: rgb(52, 155, 181);margin-top: 40px;">Discover more in Home</a>
+            </div>
+            <div class="gaming-section">
+                <h2>Get your game on</h2>
+                <div class="pc-pic"><a  href=""><img src="a5.jpg" alt="no image"></a></div>
+                <a id="shop"  href="" style="color: rgb(52, 155, 181)">Shop gaming</a>
+            </div>
+            <div class="fashion-section">
+             <h2>Shop Fashion for less</h2>
+             <div class="jean">
+                <a href=""><img src="a6.jpg" alt="No image">
+                <p>Jeans</p></a>
+             </div>
+             <div class="top">
+                <a href=""><img src="a7.jpg" alt="No image"><p>Tops</p></a>
+             </div>
+             <div class="dress"><a href=""><img src="a8.jpg" alt="No image">
+            <p>Dresses</p></a></div>
+            <div class="shoes"><a href=""><img src="a9.jpg" alt="No image">
+            <p>Shoes</p></a></div>
+            <a href="" style="color: rgb(52, 155, 181);margin-top: 40px;">See all deals</a>
+            </div>
+            <div class="kitchen-section">
+                <h2>Top Categories in Kitchen appliances</h2>
+                <div class="cooker"><a href=""><img src="a10.jpg" alt="No image"><p>Cooker</p></a></div>
+                <div class="coffee"><a href=""><img src="a11.jpg" alt="No image"><p>Coffee</p></a></div>
+                <div class="pots-pans"><a href=""><img src="a12.jpg" alt="No image"><p>Pots and pans</p></a></div>
+                <div class="kettels"><a href=""><img src="a13.jpg" alt="NO image"><p>Kettels</p></a></div>
+                <a href="" style="color: rgb(52, 155, 181);margin-top: 50px;">Explore all products in kitchen</a>
+            </div>
+           <div class="refresh">
+            <h2>Refresh your space</h2>
+            <div class="dining"><a href=""><img src="a14.jpg" alt="no image"><p>Dining</p></a></div>
+            <div class="home"><a href=""><img src="a15.jpg" alt="No image"><p>Home</p></a></div>
+            <div class="kitchen"><a href=""> <img src="a16.jpg" alt="No image"><p>Kitchen</p></a></div>
+            <div class="beauty-health"><a href=""><img src="a17.jpg" alt="No image"><p>Beauty-health</p></a></div>
+            <a href="" style="color: rgb(52, 155, 181); margin-top: 20px;">See more</a>
+           </div>
+           <div class="fashion">
+            <h2>Fashion trend you like</h2>
+            <div class="dresses"><a href=""><img src="a18.jpg" alt="NO image"><p>Dresses</p></a></div>
+            <div class="knits"><a href=""><img src="a19.jpg" alt="NO image"></a><p>Knits</p></div>
+            <div class="Jackets"><a href=""><img src="a20.jpg" alt="No Image"><p>Jackets</p></a></div>
+            <div class="jewelry"><a href=""><img src="a21.jpg" alt="No image"><p>Jewelry</p></a></div>
+            <a href="" style="color: rgb(52, 155, 181);margin-top: 40px;">See more</a>
+           </div>
+           <div class="toys-section">
+            <h2>Toys for all age</h2>
+            <div class="bikes"><a href=""><img src="a22.jpg" alt="No image"><p>Ride's on</p></a></div>
+            <div class="build-construction"><a href=""><img src="a23.jpg" alt="No image"><p>Build construction</p></a></div>
+            <div class="dolls"><a href=""><img src="a24.jpg" alt="No image"><p>Dolls</p></a></div>
+            <div class="Swimming-pools"><a href=""><img src="a25.jpg" alt="No image"><p>Swimming pools</p></a></div>
+            <a href="" style="color: rgb(52, 155, 181);margin-top: 40px;">See more</a>
+           </div>
+           <div class="bags">
+            <h2>Most Loved travel Essentials</h2>
+            <div class="backpacks"><a href=""><img src="a26.jpg" alt="NO image"><p>Backpacks</p></a></div>
+            <div class="suitcase"><a href=""><img src="a27.jpg" alt="No image"><p>Suitcase</p></a></div>
+            <div class="accessories"><a href=""><img src="a28.jpg" alt="No image"><p>Accessories</p></a></div>
+            <div class="handbag"><a href=""><img src="a29.jpg" alt="No Image"><p>Handbags</p></a></div>
+            <a href="" style="color: rgb(52, 155, 181);margin-top: 40px;">See more</a>
+           </div>
+
+         </div> 
+         <div class="top-picks">
+            <h2>Top picks for India</h2>
+            <div class="top-product">
+            <a href=""><img src="a30.jpg" alt="No image"></a>
+            <a href=""><img src="a31.jpg" alt="No image"></a>
+            <a href=""><img src="a32.jpg" alt="No image"></a>
+            <a href=""><img src="a33.jpg" alt="No image"></a>
+            <a href=""><img src="a34.jpg" alt="No image"></a>
+            <a href=""><img src="a35.jpg" alt="No image"></a>
+            <a href=""><img src="a36.jpg" alt="No image"></a>
+            <a href=""><img src="a37.jpg" alt="No image"></a>
+         </div>
+         </div>
+         <div class="most-wished">
+            <h2>Most wished for in Video Games</h2>
+            <div class="most-wished-product">
+                <a href=""><img src="a38.jpg" alt="no image"></a>
+                <a href=""><img src="a39.jpg" alt="no image"></a>
+                <a href=""><img src="a40.jpg" alt="no image"></a>
+                <a href=""><img src="a40.jpg" alt="no image"></a>
+                <a href=""><img src="a41.jpg" alt="no image"></a>
+                <a href=""><img src="a42.jpg" alt="no image"></a>
+                <a href=""><img src="a43.jpg" alt="no image"></a>
+                <a href=""><img src="a44.jpg" alt="no image"></a>
+            </div>
+       
+         </div>
+         <div class="product2">
+            <div class="watches">
+                <h2>Watches</h2>
+                <div class="Women"><a href=""><img src="a45.jpg" alt="No image"><p>Women</p></a></div>
+                <div class="men"><a href=""><img src="a46.jpg" alt="No image"><p>Men</p></a></div>
+                <div class="girl"><a href=""><img src="a47.jpg" alt="No image"><p>Girls</p></a></div>
+                <div class="boy"><a href=""><img src="a48.jpg" alt="No image"><p>Boys</p></a></div>
+                <a href="" style="color: rgb(52, 155, 181);margin-top: 40px;">See more</a>
+            </div>
+            <div class="baby-toys">
+                <h2>Have more fun with with family</h2>
+                <div class=""><a href=""><img src="a49.jpg" alt="No image"><p>Outdoor play sets</p></a></div>
+                <div class=""><a href=""><img src="a50.jpg" alt="No image"><p>learning Toys</p></a></div>
+                <div class=""><a href=""><img src="a51.jpg" alt="No image"><p>Action figures</p></a></div>
+                <div class=""><a href=""><img src="a52.jpg" alt="No image"><p>Pretend Play Toys</p></a></div>
+                <a href="" style="color: rgb(52, 155, 181);margin-top: 20px;">See more</a>
+            </div>
+            <div class="bags">
+            <h2>Most Loved travel Essentials</h2>
+            <div class="backpacks"><a href=""><img src="a26.jpg" alt="NO image"><p>Backpacks</p></a></div>
+            <div class="suitcase"><a href=""><img src="a27.jpg" alt="No image"><p>Suitcase</p></a></div>
+            <div class="accessories"><a href=""><img src="a28.jpg" alt="No image"><p>Accessories</p></a></div>
+            <div class="handbag"><a href=""><img src="a29.jpg" alt="No Image"><p>Handbags</p></a></div>
+            <a href="" style="color: rgb(52, 155, 181);margin-top: 40px;">See more</a>
+           </div>
+           <div class="toys-section">
+            <h2>Toys for all age</h2>
+            <div class="bikes"><a href=""><img src="a22.jpg" alt="No image"><p>Ride's on</p></a></div>
+            <div class="build-construction"><a href=""><img src="a23.jpg" alt="No image"><p>Build construction</p></a></div>
+            <div class="dolls"><a href=""><img src="a24.jpg" alt="No image"><p>Dolls</p></a></div>
+            <div class="Swimming-pools"><a href=""><img src="a25.jpg" alt="No image"><p>Swimming pools</p></a></div>
+            <a href="" style="color: rgb(52, 155, 181);margin-top: 40px;">See more</a>
+           </div>
+         </div>
+         <div class="best-seller">
+            <h2>Best seller in Clothing</h2>
+            <div class="best-seller-product">
+                <a href="" id="crocks"><img src="a53.jpg" alt="No image"></a>
+                <a href=""><img src="a54.jpg" alt="No image"></a>
+                <a href=""><img src="a54.jpg" alt="No image"></a>
+                <a href=""><img src="a55.jpg" alt="No image"></a>
+                <a href=""><img src="a56.jpg" alt="No image"></a>
+                <a href=""><img src="a57.jpg" alt="No image"></a>
+                <a href=""><img src="a58.jpg" alt="No image"></a>
+            </div>
+         </div>
+         
+         </div>
+      <footer> <div style=" height: 200px; width: 100%; padding: 20px;background-color: white;margin-top: 25px;">
+         <div class="log-in">
+            <h2>See personalised recomandations</h2>
+            <a href=""><button>Sign-in</button></a>
+            <div class="newcustomer"><p>New Customer?</p><a href="" style="color: rgb(39, 70, 156); text-decoration:underline;";>Start here.</a></div>
+         </div>
+         </div>
+           <div class="back-to-top">
+                <a href="" style="color: white;"><p>Back to top</p></a>
+            </div>
+                <div class="footer-box3">
+                    <div class="gettokownus">
+                        <h3>Get to knwn Us</h3>
+                        <a href="">Careers</a>
+                        <a href="">Blog</a>
+                        <a href="">About Amazon</a>
+                        <a href="">Investor Relations</a>
+                        <a href="">Amazon Devices</a>
+                        <a href="">Amazon Science</a>
+                    </div>
+                    <div class="money">
+                        <h3>Make Money with Us</h3>
+                        <a href="">Sell products on Amazon</a>
+                        <a href="">Sell on Amazon Business</a>
+                        <a href="">Sell apps on Amazon</a>
+                        <a href="">Become an Affiliate</a>
+                        <a href="">Advertise Your Products</a>
+                        <a href="">Self-Publish with Us</a>
+                        <a href="">Host an Amazon Hub</a>
+                        <a href="">›See More Make Money with Us</a>
+                    </div>
+                    <div class="payment-product">
+                        <h3>Amazon Payment Products</h3>
+                        <a href="">Amazon Business Card</a>
+                        <a href="">Shop with Points</a>
+                        <a href="">Reload Your Balance</a>
+                        <a href="">Amazon Currency Converter</a>
+                    </div>
+                    <div class="help-us">
+                        <h3>Let Us Help You</h3>
+                        <a href="">Amazon and covid-19</a>
+                        <a href="">Your Account</a>
+                        <a href="">Your Orders</a>
+                        <a href="">Shipping Rates & Policies</a>
+                        <a href="">Returns & Replacements</a>
+                        <a href="">Manage Your Content and Devices</a>
+                        <a href="">Help</a>
+                        
+                    </div>
+                </div>  
+                <div class="footer-box4">
+                        <img src="a2logo.png" alt="no image">
+                        <div class="btn">
+                            <button>
+                               English
+                            </button>
+                            <button>$USD - U.S. Dollar </button>
+                            <button>United States</button>
+                        </div>
+                    </div>
+                    <div class="footer-box5">
+                        <div class="box1">
+                            <h3>Amazon Music</h3>
+                            <a href="">Stream millions of songs</a>
+                            <h3>Amazon Business</h3>
+                            <a href="">Everything For Your Business</a>
+                            <h3>IMDbPro</h3>
+                            <a href="">Get Info Entertainment Professionals Need</a>
+                        </div>
+                        <div class="box2">
+                            <h3>Amazon Ads</h3>
+                            <a href="">Reach customers wherever they spend their time</a>
+                            <h3>AmazonGlobal</h3>
+                            <a href="">Ship Orders Internationally</a>
+                            <h3>Kindle Direct Publishing</h3>
+                            <a href="">Indie Digital & Print Publishing Made Easy</a>
+                            <h3>eero WiFi</h3>
+                            <a href="">Stream 4K Video in Every Room</a>
+                        </div>
+                        <div class="box3">
+                            <h3>6pm</h3>
+                            <a href="">Score deals on fashion brands</a>
+                            <h3>Amazon Web Services</h3>
+                            <a href="">Scalable Cloud Computing Services</a>
+                            <h3>Prime Video Direct</h3>
+                            <a href="">Video Distribution Made Easy</a>
+                            <h3>Blink</h3>
+                            <a href="">Smart Security for Every Home</a>
+                        </div>
+                        <div class="box4">
+                            <h3>AbeBooks  </h3>
+                            <a href="">Books,art & collectibles</a>
+                            <h3>Audible </h3>
+                            <a href="">Listen to Books & Original Audio Performances</a>
+                            <h3>Shopbop </h3>
+                            <a href="">Designer Fashion Brands</a>
+                            <h3>Neighbors </h3>
+                            <a href="">AppReal-Time Crime & Safety Alerts</a>
+                        </div>
+                        <div class="box5">
+                            <h3>ACX</h3>
+                            <a href="">Audiobook Publishing Made Easy</a>
+                            <h3>Box Office </h3>
+                            <a href="">MojoFind Movie Box Office Data</a>
+                           <h3>Woot! </h3>
+                            <a href="">Deals and Shenanigans</a>
+                            <h3>Amazon Subscription </h3>
+                            <a href="">BoxesTop subscription boxes – right to your door</a>
+                        </div>
+                        <div class="box6">
+                            <h3>Sell on Amazon</h3>
+                            <a href="">Start a Selling Account</a>
+                            <h3>Goodreads</h3>
+                            <a href="">Book reviews & recommendations</a>
+                            <h3>Zappos</h3>
+                            <a href="">Shoes & Clothing</a>
+                            <h3>PillPack</h3>
+                            <a href="">Pharmacy Simplified</a>
+                        </div>
+                        <div class="box7">
+                             <h3>Veeqo</h3>
+                            <a href="">Shipping Software Inventory Management</a>
+                            <h3>IMDb</h3>
+                            <a href="">Movies, TV & Celebrities</a>
+                            <h3>Ring</h3>
+                            <a href="">Smart Home Security Systems</a>
+                        </div>
+                    </div>
+                    <div class="footer-box6">
+                        <a href="">Conditions of Use</a>
+                        <a href="">Privacy Notice</a>
+                        <a href="">Consumer Health Data Privacy Disclosure</a>
+                        <a href="">Your Ads Privacy Choices</a>
+                    </div>
+                    <div class="footer-box7">
+                        <p>© 1996-2025, Amazon.com, Inc. or its affiliates</p>
+                    </div>
+                    
+        </footer>
+    </div>
+      
+</body>
+
+</html>
